@@ -625,6 +625,7 @@
     if (!d.pessoa && !d.email) return ['pessoa', 'Escolha quem vai receber na lista ou digite o e-mail.'];
     if (d.pessoa) return validarMensagem(d);
     const completo = emailCompleto(d.email);
+    if (CFG.colaboradores.some(function (p) { return p.email === completo; })) return validarMensagem(d);
     const dominioOk = !CFG.somenteDominio || completo.split('@')[1] === CFG.dominio;
     if (!/^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(completo) || /^\.|\.@|\.\./.test(completo) || !dominioOk) {
       return ['email', CFG.somenteDominio
