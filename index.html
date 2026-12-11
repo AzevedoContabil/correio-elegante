@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="simbolo.png">
+<title>Correio Elegante · Azevedo Contábil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bordo: #7A1232;
+    --bordo-forte: #560A22;
+    --bordo-suave: #F6ECEF;
+    --dourado: #C9A24A;
+    --dourado-claro: #F1DFA6;
+    --grafite: #2F3438;
+    --texto: #2A2427;
+    --texto-2: #6B6266;
+    --texto-3: #9C9296;
+    --papel: #FBF7F5;
+    --linha: #EADFE3;
+    --perigo: #B3261E;
+    --perigo-suave: #FCEDEB;
+    --tema: #7A1232;
+    --raio: 22px;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--texto);
+    background:
+      radial-gradient(900px 520px at -8% -10%, rgba(122, 18, 50, .13), transparent 62%),
+      radial-gradient(760px 520px at 108% 105%, rgba(201, 162, 74, .20), transparent 60%),
+      var(--papel);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* corações flutuando no fundo */
+  .fundo { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .fundo svg { position: absolute; opacity: .10; animation: flutua 14s ease-in-out infinite; }
+  .fundo svg:nth-child(1) { left: 6%;  top: 62%; width: 46px; animation-delay: -2s; }
+  .fundo svg:nth-child(2) { left: 44%; top: 8%;  width: 28px; animation-delay: -6s; opacity: .14; }
+  .fundo svg:nth-child(3) { left: 88%; top: 22%; width: 38px; animation-delay: -9s; }
+  .fundo svg:nth-child(4) { left: 70%; top: 86%; width: 24px; animation-delay: -4s; opacity: .16; }
+  @keyframes flutua { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-22px) rotate(6deg); } }
+
+  /* topo */
+  .topo {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto; padding: 18px 28px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .marca img { width: 38px; height: auto; display: block; }
+  .marca span { font-size: 15px; letter-spacing: 3px; color: var(--grafite); font-weight: 500; }
+  .marca b { color: var(--bordo); font-weight: 800; }
+  .selo {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, .7); border: 1px solid var(--linha);
+    font-size: 13px; font-weight: 600; color: var(--bordo);
+    backdrop-filter: blur(6px);
+  }
+
+  /* grade principal */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto; padding: 20px 28px 10px;
+    display: grid; grid-template-columns: 1fr 1.08fr; gap: 20px 56px; align-items: start;
+    grid-template-areas: "intro painel" "previa painel" "garantias painel";
+    grid-template-rows: auto auto 1fr;
+  }
+  .intro { grid-area: intro; padding-top: 4px; }
+  .previa-bloco { grid-area: previa; }
+  .garantias-bloco { grid-area: garantias; padding-top: 6px; }
+  .painel { grid-area: painel; }
+
+  .sobrelinha {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #A07A2C;
+  }
+  .sobrelinha::before { content: ""; width: 28px; height: 2px; background: var(--dourado); border-radius: 2px; }
+  h1 {
+    font-family: var(--display); font-weight: 400; font-optical-sizing: auto;
+    font-size: clamp(34px, 3.6vw, 48px); line-height: 1.04; letter-spacing: -1.2px;
+    color: var(--grafite); margin: 12px 0 12px;
+  }
+  h1 em { font-style: italic; color: var(--bordo); font-weight: 500; }
+  .lead { font-size: 16px; line-height: 1.6; color: var(--texto-2); max-width: 470px; margin: 0; }
+  .lead b { color: var(--texto); }
+
+  .garantias { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 470px; }
+  .garantias li { display: flex; gap: 12px; align-items: center; font-size: 13px; line-height: 1.45; color: var(--texto-2); }
+  .garantias b { display: block; color: var(--texto); font-size: 14px; }
+  .ico {
+    flex: 0 0 34px; height: 34px; border-radius: 11px;
+    display: grid; place-items: center;
+    background: #fff; border: 1px solid var(--linha); color: var(--bordo);
+    box-shadow: 0 2px 6px rgba(86, 10, 34, .05);
+  }
+
+  /* cartão de prévia */
+  .previa-rotulo { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-3); margin: 4px 0 12px; }
+  .postal {
+    position: relative; max-width: 470px;
+    background: #fff; border-radius: 18px; padding: 22px 26px 18px;
+    border: 1px solid var(--linha);
+    box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 22px 50px -18px rgba(86, 10, 34, .28);
+    transform: rotate(-1.6deg);
+    transition: transform .4s ease;
+  }
+  .postal:hover { transform: rotate(0deg); }
+  .postal::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; border-radius: 18px 18px 0 0;
+    background: repeating-linear-gradient(-45deg, var(--tema) 0 12px, #fff 12px 18px, var(--dourado) 18px 30px, #fff 30px 36px);
+    opacity: .9; transition: background .3s;
+  }
+  .postal-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .postal-tema { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--tema); margin-top: 6px; transition: color .3s; }
+  .postal-para { font-size: 14px; color: var(--texto-3); margin-top: 10px; }
+  .postal-para b { color: var(--texto); font-weight: 700; }
+  .selo-postal {
+    flex: 0 0 auto; width: 62px; height: 72px; border-radius: 6px;
+    border: 2px dashed var(--dourado); background: #FFFBF0;
+    display: grid; place-items: center; transform: rotate(4deg);
+    position: relative;
+  }
+  .selo-postal img { width: 34px; }
+  .carimbo { position: absolute; right: 100px; top: 22px; width: 74px; opacity: .45; color: var(--tema); transition: color .3s; }
+  .postal-msg {
+    font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.5; color: var(--grafite);
+    margin: 16px 0 0; min-height: 60px; max-height: 190px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+    border-left: 3px solid var(--dourado); padding-left: 16px;
+  }
+  .postal-msg.vazio { color: var(--texto-3); }
+  .postal-ass { font-family: var(--display); font-size: 17px; color: var(--tema); text-align: right; margin-top: 12px; overflow-wrap: anywhere; transition: color .3s; }
+
+  /* painel do formulário */
+  .painel {
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid var(--linha); border-radius: 28px;
+    box-shadow: 0 30px 70px -30px rgba(86, 10, 34, .35), 0 2px 8px rgba(86, 10, 34, .04);
+    padding: 26px 30px 20px;
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+  .painel::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; border-radius: 28px 28px 0 0;
+    background: linear-gradient(90deg, var(--bordo), var(--tema) 50%, var(--dourado));
+  }
+  .painel h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 2px; color: var(--grafite); letter-spacing: -.3px; }
+  .painel .sub { margin: 0 0 16px; color: var(--texto-2); font-size: 14px; }
+
+  .campo { margin-bottom: 14px; }
+  .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .campo > label, .campo > .rotulo { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: var(--texto); margin-bottom: 6px; }
+  .opcional { font-weight: 500; color: var(--texto-3); font-size: 12.5px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--linha); background: #fff;
+    font-size: 13px; font-weight: 600; color: var(--texto-2);
+    transition: all .18s ease; user-select: none;
+  }
+  .chip span:hover { border-color: var(--c); color: var(--c); transform: translateY(-1px); }
+  .chip input:checked + span { background: var(--c); border-color: var(--c); color: #fff; box-shadow: 0 8px 18px -8px var(--c); }
+  .chip input:focus-visible + span { outline: 3px solid var(--dourado-claro); outline-offset: 2px; }
+
+  input[type=text], textarea {
+    width: 100%; font: inherit; font-size: 14.5px; color: var(--texto);
+    background: #fff; border: 1.5px solid var(--linha); border-radius: 12px;
+    padding: 10px 14px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input[type=text]::placeholder, textarea::placeholder { color: #B6ABAF; }
+  input[type=text]:focus, textarea:focus { border-color: var(--bordo); box-shadow: 0 0 0 4px rgba(122, 18, 50, .10); }
+  textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+  select {
+    width: 100%; font: inherit; font-size: 14.5px; color: var(--texto);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237A1232' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 14px;
+    border: 1.5px solid var(--linha); border-radius: 12px; padding: 10px 38px 10px 14px;
+    appearance: none; -webkit-appearance: none; outline: none; cursor: pointer;
+    transition: border-color .15s, box-shadow .15s; text-overflow: ellipsis;
+  }
+  select:focus { border-color: var(--bordo); box-shadow: 0 0 0 4px rgba(122, 18, 50, .10); }
+  select.vazio { color: #A99EA2; }
+  select option, select optgroup { color: var(--texto); }
+  .seletores { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
+
+  .destino { overflow-wrap: anywhere; }
+  .destino b { color: var(--bordo); font-weight: 700; }
+
+  .ajuda { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--texto-3); margin-top: 5px; }
+  .contador.perto { color: #A07A2C; font-weight: 700; }
+  .contador.passou { color: var(--perigo); font-weight: 700; }
+
+  .campo.invalido input[type=text], .campo.invalido textarea, .campo.invalido select { border-color: var(--perigo); box-shadow: 0 0 0 4px rgba(179, 38, 30, .10); }
+
+  .armadilha { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .alerta {
+    display: none; gap: 12px; align-items: flex-start;
+    padding: 10px 14px; border-radius: 12px; margin: 0 0 12px;
+    background: var(--perigo-suave); border: 1px solid #F3C9C4; color: #7E1A14;
+    font-size: 14px; line-height: 1.5;
+  }
+  .alerta.visivel { display: flex; animation: entra .25s ease; }
+  .alerta svg { flex: 0 0 22px; margin-top: 1px; }
+  .alerta b { display: block; margin-bottom: 2px; }
+  @keyframes entra { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .tremer { animation: tremer .45s ease; }
+  @keyframes tremer { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+  .botao {
+    width: 100%; border: 0; cursor: pointer;
+    display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+    padding: 13px 20px; border-radius: 14px;
+    font: inherit; font-size: 15.5px; font-weight: 800; letter-spacing: .2px; color: #fff;
+    background: linear-gradient(135deg, var(--bordo) 0%, var(--bordo-forte) 100%);
+    box-shadow: 0 14px 28px -12px rgba(86, 10, 34, .65), inset 0 1px 0 rgba(255,255,255,.15);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s;
+  }
+  .botao:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 18px 30px -12px rgba(86, 10, 34, .7); }
+  .botao:active { transform: translateY(0); }
+  .botao:focus-visible { outline: 3px solid var(--dourado); outline-offset: 3px; }
+  .botao[disabled] { cursor: progress; filter: saturate(.7); }
+  .botao .giro { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; animation: gira .8s linear infinite; }
+  .botao.enviando .giro { display: inline-block; }
+  .botao.enviando .aviao { display: none; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  .nota { display: flex; gap: 10px; align-items: flex-start; margin: 10px 2px 0; font-size: 12px; line-height: 1.5; color: var(--texto-3); }
+  .nota svg { flex: 0 0 16px; margin-top: 1px; color: var(--dourado); }
+
+  /* sucesso */
+  .sucesso { display: none; text-align: center; padding: 26px 6px 10px; }
+  .painel.enviado form { display: none; }
+  .painel.enviado .sucesso { display: block; animation: entra .4s ease; }
+  .envelope { width: 150px; margin: 0 auto 8px; display: block; }
+  .envelope .carta { animation: guarda 1.1s .1s cubic-bezier(.5,0,.3,1) both; }
+  .envelope .aba { transform-origin: 75px 52px; animation: fecha .5s 1s ease both; }
+  .envelope .coracao { transform-origin: 75px 82px; animation: pulsa .6s 1.4s ease both; }
+  @keyframes guarda { from { transform: translateY(-46px); } to { transform: translateY(0); } }
+  @keyframes fecha { from { transform: scaleY(-1); } to { transform: scaleY(1); } }
+  @keyframes pulsa { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  .sucesso h2 { font-size: 30px; margin-top: 6px; }
+  .sucesso p { color: var(--texto-2); font-size: 15.5px; line-height: 1.6; max-width: 360px; margin: 10px auto 26px; }
+  .botao-sec {
+    border: 1.5px solid var(--linha); background: #fff; color: var(--bordo);
+    font: inherit; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 14px; cursor: pointer;
+    transition: border-color .15s, transform .15s;
+  }
+  .botao-sec:hover { border-color: var(--bordo); transform: translateY(-1px); }
+
+  footer { position: relative; z-index: 1; text-align: center; padding: 4px 20px 16px; font-size: 12.5px; color: var(--texto-3); }
+  footer b { color: var(--bordo); }
+
+  @media (max-width: 920px) {
+    main { grid-template-columns: 1fr; grid-template-areas: "intro" "painel" "previa" "garantias"; grid-template-rows: none; gap: 28px; padding-top: 22px; }
+    .garantias { margin: 0 auto; }
+    .intro { padding-top: 0; }
+    .postal { margin: 0 auto; }
+    .previa-rotulo { text-align: center; }
+  }
+  @media (max-width: 520px) {
+    .topo { padding: 18px 18px 0; }
+    .selo { display: none; }
+    main { padding: 18px 16px 20px; }
+    .painel { padding: 26px 20px 20px; border-radius: 24px; }
+    .seletores, .linha { grid-template-columns: 1fr; }
+    .garantias { display: none; }
+    .postal { padding: 22px 20px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="fundo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="#7A1232"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    <svg viewBox="0 0 24 24" fill="#C9A24A"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    <svg viewBox="0 0 24 24" fill="#7A1232"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    <svg viewBox="0 0 24 24" fill="#C9A24A"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+  </div>
+
+  <header class="topo">
+    <div class="marca">
+      <img src="simbolo.png" alt="">
+      <span><b>AZEVEDO</b> CONTÁBIL</span>
+    </div>
+    <div class="selo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+      Correio Elegante
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="sobrelinha">Correio Elegante</div>
+      <h1>Diga algo <em>bonito</em> para alguém da equipe.</h1>
+      <p class="lead">Escreva uma mensagem de carinho para um colega da Azevedo. Ela chega no e-mail da pessoa, e <b>ninguém fica sabendo quem enviou</b>.</p>
+    </section>
+
+    <section class="garantias-bloco" aria-label="Como funciona">
+      <ul class="garantias">
+        <li>
+          <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></svg></span>
+          <span><b>Anônimo de verdade</b>Seu nome não aparece em lugar nenhum. O e-mail sai da conta do Correio Elegante.</span>
+        </li>
+        <li>
+          <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-4 3.4 1.2 5.3L12 15.9 7.8 18.5 9 13.2 5 9.8l5.1-1.9z"/></svg></span>
+          <span><b>Sem cadastro</b>Não precisa de login nem senha. É só escrever e enviar.</span>
+        </li>
+        <li>
+          <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span><b>Só mensagens do bem</b>Palavrões e ofensas são barrados automaticamente.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="previa-bloco" aria-label="Prévia do cartão">
+      <div class="previa-rotulo">Prévia do cartão</div>
+      <div class="postal" id="postal">
+        <div class="postal-topo">
+          <div>
+            <div class="postal-tema" id="pvTema">💌 Carinho</div>
+            <div class="postal-para">Para <b id="pvPara">alguém especial</b></div>
+          </div>
+          <div class="selo-postal"><img src="simbolo.png" alt=""></div>
+        </div>
+        <svg class="carimbo" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12"/>
+          <path d="M40 10c6-4 10 4 16 0s10 4 16 0M40 20c6-4 10 4 16 0s10 4 16 0M40 30c6-4 10 4 16 0s10 4 16 0"/>
+        </svg>
+        <p class="postal-msg vazio" id="pvMsg">Sua mensagem aparece aqui enquanto você escreve…</p>
+        <div class="postal-ass" id="pvAss">— Alguém que admira você</div>
+      </div>
+    </section>
+
+    <section class="painel" id="painel" aria-live="polite">
+      <form id="form" novalidate autocomplete="off">
+        <h2>Escreva seu correio</h2>
+        <p class="sub">Leva menos de um minuto. Capriche no carinho!</p>
+
+        <div class="campo" id="campo-tema">
+          <div class="rotulo">Tipo de mensagem</div>
+          <div class="chips" id="chips" role="radiogroup" aria-label="Tipo de mensagem"></div>
+        </div>
+
+        <div class="campo" id="campo-pessoa">
+          <label for="pessoa">Quem vai receber?</label>
+          <div class="seletores">
+            <select id="setor" aria-label="Departamento"><option value="">Todos os departamentos</option></select>
+            <select id="pessoa" name="pessoa" aria-label="Pessoa"><option value="">Escolha a pessoa…</option></select>
+          </div>
+        </div>
+
+        <div class="campo" id="campo-email">
+          <label for="email">E-mail de destino <span class="opcional">vem da lista</span></label>
+          <input type="text" id="email" name="email" placeholder="nome@azevedocontabil.com.br" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required>
+          <div class="ajuda"><span class="destino" id="emailAjuda"></span></div>
+        </div>
+
+        <div class="linha">
+          <div class="campo" id="campo-para">
+            <label for="para">Nome no cartão <span class="opcional">opcional</span></label>
+            <input type="text" id="para" name="para" placeholder="Ex.: Ana, do Fiscal" maxlength="60">
+          </div>
+          <div class="campo" id="campo-assinatura">
+            <label for="assinatura">Como quer assinar? <span class="opcional">opcional</span></label>
+            <input type="text" id="assinatura" name="assinatura" placeholder="Alguém que admira você" maxlength="60">
+          </div>
+        </div>
+
+        <div class="campo" id="campo-mensagem">
+          <label for="mensagem">Sua mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Ex.: Obrigado por deixar meus dias mais leves. Seu sorriso faz diferença por aqui!" required></textarea>
+          <div class="ajuda"><span>Seja gentil: o filtro barra palavrões e ofensas.</span><span class="contador" id="contador">0/600</span></div>
+        </div>
+
+        <div class="armadilha" aria-hidden="true">
+          <label for="site">Não preencha</label>
+          <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="alerta" id="alerta" role="alert">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <div><b id="alertaTitulo">Não foi possível enviar</b><span id="alertaTexto"></span></div>
+        </div>
+
+        <button type="submit" class="botao" id="botao">
+          <span class="giro" aria-hidden="true"></span>
+          <svg class="aviao" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+          <span id="botaoTexto">Enviar com carinho</span>
+        </button>
+
+        <p class="nota">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Ninguém fica sabendo quem enviou: não pedimos seu nome nem seu e-mail, e a mensagem sai da conta do Correio Elegante.
+        </p>
+      </form>
+
+      <div class="sucesso" id="sucesso">
+        <svg class="envelope" viewBox="0 0 150 120" aria-hidden="true">
+          <rect x="18" y="52" width="114" height="62" rx="8" fill="#F6ECEF"/>
+          <g class="carta"><rect x="30" y="34" width="90" height="56" rx="5" fill="#fff" stroke="#EADFE3"/><path d="M42 50h66M42 60h52M42 70h58" stroke="#E0D2D7" stroke-width="3" stroke-linecap="round"/></g>
+          <path d="M18 60l57 34 57-34v46a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="#7A1232"/>
+          <path class="aba" d="M18 60a8 8 0 0 1 3-6l54-2 54 2a8 8 0 0 1 3 6L75 94z" fill="#560A22"/>
+          <path class="coracao" d="M75 96s-10-6-12.5-12c-1.9-4.4.8-9.4 5.6-9.4 2.7 0 4.7 1.4 6.9 3.4 2.2-2 4.2-3.4 6.9-3.4 4.8 0 7.5 5 5.6 9.4C85 90 75 96 75 96z" fill="#C9A24A"/>
+        </svg>
+        <h2>Correio enviado!</h2>
+        <p id="sucessoTexto">A pessoa vai receber sua mensagem em instantes, sem saber que foi você.</p>
+        <button type="button" class="botao-sec" id="outro">Escrever outro correio</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><b>Azevedo Contábil</b> · Correio Elegante · Departamento de TI</footer>
+
+<script>
+  // Fala com o Apps Script sem a conta Google de quem usa (sem cookies).
+  const API = 'https://script.google.com/macros/s/AKfycbzEuGjtwxCXXCQ4_CI-Ms2xl3j6XLtGcFtPwj4fTbia4MLfsId6g_xgdU_mFdAvRIGF/exec';
+  window.google = { script: { get run() {
+    let ok = function () {}, falha = function () {};
+    const p = new Proxy({}, { get: function (_, nome) {
+      if (nome === 'withSuccessHandler') return function (f) { ok = f; return p; };
+      if (nome === 'withFailureHandler') return function (f) { falha = f; return p; };
+      return function (dados) {
+        fetch(API, {
+          method: 'POST', credentials: 'omit', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // evita a checagem prévia (CORS)
+          body: JSON.stringify({ acao: nome, dados: dados }),
+        })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(ok).catch(falha);
+      };
+    } });
+    return p;
+  } } };
+</script>
+<script>
+  const CFG = {"dominio":"azevedocontabil.com.br","somenteDominio":true,"mensagemMin":10,"mensagemMax":600,"nomeMax":60,"assinaturaMax":60,"assinaturaPadrao":"Alguém que admira você","temas":{"carinho":{"nome":"Carinho","emoji":"💌","cor":"#7A1232","frase":"Alguém tem um carinho especial por você"},"gratidao":{"nome":"Gratidão","emoji":"🌻","cor":"#9A6B16","frase":"Alguém quer te agradecer"},"admiracao":{"nome":"Admiração","emoji":"✨","cor":"#A3173F","frase":"Alguém admira muito você"},"amizade":{"nome":"Amizade","emoji":"🤝","cor":"#3D4F5C","frase":"Alguém é muito grato pela sua amizade"},"festas":{"nome":"Boas festas","emoji":"🎄","cor":"#1F5C45","frase":"Alguém deseja boas festas para você"}},"colaboradores":[]};
+  const $ = (id) => document.getElementById(id);
+  const form = $('form'), painel = $('painel'), botao = $('botao');
+  const campos = { pessoa: $('pessoa'), para: $('para'), email: $('email'), mensagem: $('mensagem'), assinatura: $('assinatura') };
+  const seletorSetor = $('setor');
+  const pessoasPorId = {};
+  let tema = 'carinho';
+  let paraEditado = false;  // se a pessoa escreveu o nome no cartão, não sobrescrevemos
+  let enviando = false;
+
+  campos.email.placeholder = CFG.somenteDominio ? 'nome.sobrenome' : 'nome@' + CFG.dominio;
+  campos.mensagem.maxLength = CFG.mensagemMax + 50;
+  campos.assinatura.placeholder = CFG.assinaturaPadrao;
+
+  // chips de tema
+  const chips = $('chips');
+  Object.keys(CFG.temas).forEach(function (chave, i) {
+    const t = CFG.temas[chave];
+    const rotulo = document.createElement('label');
+    rotulo.className = 'chip';
+    rotulo.style.setProperty('--c', t.cor);
+    rotulo.innerHTML = '<input type="radio" name="tema"' + (i === 0 ? ' checked' : '') + '><span></span>';
+    rotulo.querySelector('input').value = chave;
+    rotulo.querySelector('span').textContent = t.emoji + ' ' + t.nome;
+    rotulo.querySelector('input').addEventListener('change', function () { tema = chave; atualizarPrevia(); });
+    chips.appendChild(rotulo);
+  });
+
+  // prévia ao vivo
+  function atualizarPrevia() {
+    const t = CFG.temas[tema];
+    document.documentElement.style.setProperty('--tema', t.cor);
+    $('pvTema').textContent = t.emoji + ' ' + t.nome;
+    const escolhida = pessoasPorId[campos.pessoa.value];
+    $('pvPara').textContent = campos.para.value.trim() || (escolhida ? nomeCurto(escolhida.nome) : 'alguém especial');
+    const msg = campos.mensagem.value.trim();
+    $('pvMsg').textContent = msg || 'Sua mensagem aparece aqui enquanto você escreve…';
+    $('pvMsg').classList.toggle('vazio', !msg);
+    $('pvAss').textContent = '— ' + (campos.assinatura.value.trim() || CFG.assinaturaPadrao);
+    const n = campos.mensagem.value.trim().length;
+    const cont = $('contador');
+    cont.textContent = n + '/' + CFG.mensagemMax;
+    cont.classList.toggle('perto', n > CFG.mensagemMax * 0.9 && n <= CFG.mensagemMax);
+    cont.classList.toggle('passou', n > CFG.mensagemMax);
+  }
+
+  // seletor de departamento e pessoa
+  const setores = [];
+  // Chamada no fim deste script (Apps Script) ou quando a lista chega do servidor (GitHub Pages).
+  function definirColaboradores(lista) {
+    CFG.colaboradores = lista || [];
+    Object.keys(pessoasPorId).forEach(function (k) { delete pessoasPorId[k]; });
+    CFG.colaboradores.forEach(function (p) { pessoasPorId[p.id] = p; });
+    setores.length = 0;
+    CFG.colaboradores.forEach(function (p) { if (setores.indexOf(p.setor) === -1) setores.push(p.setor); });
+    setores.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+    while (seletorSetor.options.length > 1) seletorSetor.remove(1);
+    setores.forEach(function (s) { seletorSetor.add(new Option(s, s)); });
+    montarPessoas();
+  }
+
+  function opcao(p) { return new Option(p.nome, p.id); }
+  function montarPessoas() {
+    const atual = campos.pessoa.value;
+    const sel = campos.pessoa;
+    while (sel.options.length > 1) sel.remove(1);
+    sel.querySelectorAll('optgroup').forEach(function (g) { g.remove(); });
+    const porNome = function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); };
+    const setor = seletorSetor.value;
+    if (setor) {
+      CFG.colaboradores.filter(function (p) { return p.setor === setor; }).sort(porNome)
+        .forEach(function (p) { sel.add(opcao(p)); });
+    } else {
+      setores.forEach(function (s) {
+        const g = document.createElement('optgroup');
+        g.label = s;
+        CFG.colaboradores.filter(function (p) { return p.setor === s; }).sort(porNome)
+          .forEach(function (p) { g.appendChild(opcao(p)); });
+        sel.appendChild(g);
+      });
+    }
+    sel.value = pessoasPorId[atual] && (!setor || pessoasPorId[atual].setor === setor) ? atual : '';
+    marcarVazios();
+  }
+  function marcarVazios() {
+    seletorSetor.classList.toggle('vazio', !seletorSetor.value);
+    campos.pessoa.classList.toggle('vazio', !campos.pessoa.value);
+  }
+  function nomeCurto(nome) {
+    const partes = nome.split(' ');
+    return partes.length > 1 ? partes[0] + ' ' + partes[partes.length - 1] : nome;
+  }
+  seletorSetor.addEventListener('change', function () { montarPessoas(); atualizarAjudaEmail(); });
+  campos.pessoa.addEventListener('change', function () {
+    const p = pessoasPorId[campos.pessoa.value];
+    if (p) {
+      campos.email.value = p.email;
+      if (!paraEditado || !campos.para.value.trim()) { campos.para.value = nomeCurto(p.nome); paraEditado = false; }
+    } else {
+      campos.email.value = '';
+      if (!paraEditado) campos.para.value = '';
+    }
+    marcarVazios();
+    atualizarAjudaEmail();
+    atualizarPrevia();
+    $('campo-email').classList.remove('invalido');
+  });
+  campos.para.addEventListener('input', function () { paraEditado = campos.para.value.trim() !== ''; });
+
+  // e-mail: sem "@" completa com o domínio da Azevedo; com "@" vale qualquer provedor
+  function emailCompleto(v) {
+    v = v.trim().toLowerCase();
+    if (!v) return '';
+    return v.indexOf('@') === -1 ? v + '@' + CFG.dominio : v;
+  }
+  function atualizarAjudaEmail() {
+    const alvo = $('emailAjuda');
+    const completo = emailCompleto(campos.email.value);
+    const p = pessoasPorId[campos.pessoa.value];
+    alvo.textContent = '';
+    if (p) {
+      alvo.appendChild(document.createTextNode('Vai para: '));
+      const b = document.createElement('b'); b.textContent = p.email; alvo.appendChild(b);
+      alvo.appendChild(document.createTextNode(' · confira se está certo.'));
+    } else if (completo) {
+      alvo.appendChild(document.createTextNode('Vai para: '));
+      const b = document.createElement('b'); b.textContent = completo; alvo.appendChild(b);
+    } else {
+      alvo.textContent = CFG.somenteDominio
+        ? 'Só colaboradores da Azevedo recebem. Pode digitar só o nome: completamos com @' + CFG.dominio + '.'
+        : 'Pode ser o e-mail da Azevedo ou um pessoal (Gmail, Hotmail…). Digitou só o nome? Completamos com @' + CFG.dominio + '.';
+    }
+  }
+  campos.email.addEventListener('input', function () {
+    campos.email.value = campos.email.value.replace(/\s+/g, '');
+    const escolhida = pessoasPorId[campos.pessoa.value];
+    if (escolhida && campos.email.value.toLowerCase() !== escolhida.email) {
+      campos.pessoa.value = '';
+      if (!paraEditado) campos.para.value = '';
+      marcarVazios();
+      $('campo-pessoa').classList.remove('invalido');
+    }
+    atualizarAjudaEmail();
+  });
+
+  Object.keys(campos).forEach(function (k) {
+    campos[k].addEventListener('input', function () {
+      atualizarPrevia();
+      $('campo-' + k).classList.remove('invalido');
+      campos[k].removeAttribute('aria-invalid');
+    });
+  });
+
+  function mostrarErro(campo, titulo, texto) {
+    $('alertaTitulo').textContent = titulo;
+    $('alertaTexto').textContent = texto;
+    const a = $('alerta');
+    a.classList.remove('visivel'); void a.offsetWidth; a.classList.add('visivel');
+    painel.classList.remove('tremer'); void painel.offsetWidth; painel.classList.add('tremer');
+    if (campo && campos[campo]) {
+      $('campo-' + campo).classList.add('invalido');
+      campos[campo].setAttribute('aria-invalid', 'true');
+      campos[campo].focus();
+    }
+  }
+  function limparErro() {
+    $('alerta').classList.remove('visivel');
+    document.querySelectorAll('.campo.invalido').forEach(function (c) { c.classList.remove('invalido'); });
+  }
+
+  function validarLocal(d) {
+    if (!d.pessoa && !d.email) return ['pessoa', 'Escolha quem vai receber na lista ou digite o e-mail.'];
+    if (d.pessoa) return validarMensagem(d);
+    const completo = emailCompleto(d.email);
+    const dominioOk = !CFG.somenteDominio || completo.split('@')[1] === CFG.dominio;
+    if (!/^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(completo) || /^\.|\.@|\.\./.test(completo) || !dominioOk) {
+      return ['email', CFG.somenteDominio
+        ? (dominioOk ? 'Confira o e-mail de quem vai receber.' : 'Só colaboradores da Azevedo recebem: use um e-mail @' + CFG.dominio + '.')
+        : 'Confira o e-mail de quem vai receber (ex.: nome@gmail.com).'];
+    }
+    return validarMensagem(d);
+  }
+  function validarMensagem(d) {
+    if (d.mensagem.length < CFG.mensagemMin) return ['mensagem', 'Escreva uma mensagem um pouco maior (mínimo de ' + CFG.mensagemMin + ' caracteres).'];
+    if (d.mensagem.length > CFG.mensagemMax) return ['mensagem', 'A mensagem pode ter até ' + CFG.mensagemMax + ' caracteres.'];
+    return null;
+  }
+
+  function ocupado(sim) {
+    enviando = sim;
+    botao.disabled = sim;
+    botao.classList.toggle('enviando', sim);
+    $('botaoTexto').textContent = sim ? 'Enviando…' : 'Enviar com carinho';
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (enviando) return;
+    limparErro();
+    const d = {
+      tema: tema,
+      pessoa: campos.pessoa.value,
+      para: campos.para.value.trim(),
+      email: campos.pessoa.value ? '' : campos.email.value.trim().toLowerCase(),
+      mensagem: campos.mensagem.value.trim(),
+      assinatura: campos.assinatura.value.trim(),
+      site: $('site').value,
+    };
+    const erro = validarLocal(d);
+    if (erro) { mostrarErro(erro[0], 'Falta um detalhe', erro[1]); return; }
+
+    ocupado(true);
+    google.script.run
+      .withSuccessHandler(function (res) {
+        ocupado(false);
+        if (res && res.ok) {
+          const escolhida = pessoasPorId[d.pessoa];
+          $('sucessoTexto').textContent = (d.para || (escolhida && nomeCurto(escolhida.nome)) || 'A pessoa') + ' vai receber sua mensagem em instantes, sem saber que foi você.';
+          painel.classList.add('enviado');
+          painel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          const titulo = res && res.motivo === 'ofensa' ? 'Mensagem barrada pelo filtro' : 'Não foi possível enviar';
+          mostrarErro(res && res.campo, titulo, (res && res.erro) || 'Tente de novo em instantes.');
+        }
+      })
+      .withFailureHandler(function () {
+        ocupado(false);
+        mostrarErro(null, 'Sem conexão', 'Não conseguimos falar com o servidor. Confira sua internet e tente de novo.');
+      })
+      .enviarCorreio(d);
+  });
+
+  $('outro').addEventListener('click', function () {
+    form.reset();
+    tema = 'carinho';
+    paraEditado = false;
+    montarPessoas();
+    painel.classList.remove('enviado');
+    limparErro();
+    atualizarPrevia();
+    atualizarAjudaEmail();
+    seletorSetor.focus();
+  });
+
+  definirColaboradores(CFG.colaboradores);
+  atualizarPrevia();
+  atualizarAjudaEmail();
+</script>
+<script>
+  // Busca a lista de pessoas no servidor (ela não fica neste site).
+  (function () {
+    const sel = document.getElementById('pessoa');
+    const primeira = sel.options[0];
+    const texto = primeira.text;
+    primeira.text = 'Carregando a lista…';
+    function buscar(tentativa) {
+      fetch(API + '?api=colaboradores', { credentials: 'omit', redirect: 'follow' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { primeira.text = texto; definirColaboradores(j.colaboradores); })
+        .catch(function () {
+          if (tentativa < 2) return setTimeout(function () { buscar(tentativa + 1); }, 1500);
+          primeira.text = 'Lista indisponível: digite o e-mail abaixo';
+        });
+    }
+    buscar(0);
+  })();
+</script>
+</body>
+</html>
